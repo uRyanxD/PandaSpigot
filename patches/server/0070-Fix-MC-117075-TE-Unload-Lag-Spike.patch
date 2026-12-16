@@ -5,10 +5,10 @@ Subject: [PATCH] Fix MC-117075: TE Unload Lag Spike
 
 
 diff --git a/src/main/java/net/minecraft/server/World.java b/src/main/java/net/minecraft/server/World.java
-index 68835f5602a2c37b4466052e919dfeb3abb02a41..593267d2cfa206f3ba5fb6df7910b4983be2a42f 100644
+index 830ecce5e88967d64518459c7a2a9fb7efe653f5..723991c830587072f1948172dc8d2a933eefd2b6 100644
 --- a/src/main/java/net/minecraft/server/World.java
 +++ b/src/main/java/net/minecraft/server/World.java
-@@ -1607,7 +1607,11 @@ public abstract class World implements IBlockAccess {
+@@ -1606,7 +1606,11 @@ public abstract class World implements IBlockAccess {
          this.M = true;
          // CraftBukkit start - From below, clean up tile entities before ticking them
          if (!this.c.isEmpty()) {

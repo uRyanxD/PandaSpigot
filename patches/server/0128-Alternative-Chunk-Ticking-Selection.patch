@@ -5,7 +5,7 @@ Subject: [PATCH] Alternative Chunk Ticking Selection
 
 
 diff --git a/src/main/java/com/hpfxd/pandaspigot/config/PandaSpigotWorldConfig.java b/src/main/java/com/hpfxd/pandaspigot/config/PandaSpigotWorldConfig.java
-index a6427ebaa834ef14d295e6852cfacc7dcb37e61e..34b8ca649aca13dc9a8c2de9df2e568112aff6c0 100644
+index a7a4dc5864bbb71cd3e815facb3443b63e5c70f7..f8a434abfe92d31e390b70788805128fd1769a9f 100644
 --- a/src/main/java/com/hpfxd/pandaspigot/config/PandaSpigotWorldConfig.java
 +++ b/src/main/java/com/hpfxd/pandaspigot/config/PandaSpigotWorldConfig.java
 @@ -53,4 +53,15 @@ public class PandaSpigotWorldConfig {
@@ -164,10 +164,10 @@ index 1c9dbe212cfbeb571f1e09f224fb7ed905dd475b..6a489b4514d565b47d930a6ed1abf94c
  
      // CraftBukkit start - Sorter to load nearby chunks first
 diff --git a/src/main/java/net/minecraft/server/World.java b/src/main/java/net/minecraft/server/World.java
-index 9b86cdd3b83ae8b0c040dc9d250b54684d0b7510..522c63e7f884a8b2202b111c81df9b54384703d5 100644
+index 08e75298b8a86759adf4504c798797c372934ba8..86f0ebcb0c651a8f50bbcd67704e2883242a6978 100644
 --- a/src/main/java/net/minecraft/server/World.java
 +++ b/src/main/java/net/minecraft/server/World.java
-@@ -2348,7 +2348,7 @@ public abstract class World implements IBlockAccess {
+@@ -2347,7 +2347,7 @@ public abstract class World implements IBlockAccess {
          // Spigot start
          int optimalChunks = spigotConfig.chunksPerTick;
          // Quick conditions to allow us to exist early

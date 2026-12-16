@@ -42,7 +42,7 @@ index 58e485c2e5845dda15c33ee1beb170860535f88b..854cf888d64e50bfd85420bb5dcc9386
                          try {
                              iblockdata.getBlock().a(this.world, blockposition2, iblockdata, this);
 diff --git a/src/main/java/net/minecraft/server/World.java b/src/main/java/net/minecraft/server/World.java
-index 7eaaff77dafac643eedf03fe46c70e214d94512a..68835f5602a2c37b4466052e919dfeb3abb02a41 100644
+index 1e2c4778bfdb26315cf4c6524e6557b2668ec03b..830ecce5e88967d64518459c7a2a9fb7efe653f5 100644
 --- a/src/main/java/net/minecraft/server/World.java
 +++ b/src/main/java/net/minecraft/server/World.java
 @@ -296,8 +296,13 @@ public abstract class World implements IBlockAccess {
@@ -75,7 +75,7 @@ index 7eaaff77dafac643eedf03fe46c70e214d94512a..68835f5602a2c37b4466052e919dfeb3
  
      public Chunk getChunkAt(int i, int j) {
          return this.chunkProvider.getOrCreateChunk(i, j);
-@@ -830,27 +840,36 @@ public abstract class World implements IBlockAccess {
+@@ -829,27 +839,36 @@ public abstract class World implements IBlockAccess {
          return getType( blockposition, true );
      }
      

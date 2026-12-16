@@ -10,10 +10,10 @@ Optimize to check if the captured list even has values in it, and also to
 just do a get call since the value can never be null.
 
 diff --git a/src/main/java/net/minecraft/server/World.java b/src/main/java/net/minecraft/server/World.java
-index b2c0fd70da33900b79d43724ad80979c2cafcbbc..6e954b00408425c1628a0d3c21e11ef3a7b01459 100644
+index 301baa4d200574d7841cf441530bc2a42584c79f..7baa46177d63a1d8766e6977f163e8acf59f8e22 100644
 --- a/src/main/java/net/minecraft/server/World.java
 +++ b/src/main/java/net/minecraft/server/World.java
-@@ -2095,12 +2095,15 @@ public abstract class World implements IBlockAccess {
+@@ -2094,12 +2094,15 @@ public abstract class World implements IBlockAccess {
              return null;
          } else {
              // CraftBukkit start

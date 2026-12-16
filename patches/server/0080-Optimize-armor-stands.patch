@@ -9,7 +9,7 @@ This patch also avoids armor stands looking up entities, which provides
 most of the benefits of avoiding move() while keeping gravity.
 
 diff --git a/src/main/java/com/hpfxd/pandaspigot/config/PandaSpigotWorldConfig.java b/src/main/java/com/hpfxd/pandaspigot/config/PandaSpigotWorldConfig.java
-index 544419b96d52319efa2a1373f33f62ca28ec9438..e12684808ab045a7fece1a885734721857147e35 100644
+index d27991b5a1da44ccac9afcbe0c28e02bc75afc56..9c750d34b6ab7ddd95fddcf69b957c06cf1dc650 100644
 --- a/src/main/java/com/hpfxd/pandaspigot/config/PandaSpigotWorldConfig.java
 +++ b/src/main/java/com/hpfxd/pandaspigot/config/PandaSpigotWorldConfig.java
 @@ -47,4 +47,6 @@ public class PandaSpigotWorldConfig {
@@ -37,10 +37,10 @@ index 2ea4a5fd32629a7931189786f86dce99d1db6d63..f8415dd404e14d85290724e66abc8a1a
 +    // PandaSpigot end
  }
 diff --git a/src/main/java/net/minecraft/server/World.java b/src/main/java/net/minecraft/server/World.java
-index bb0aedd1d640532691118101e4ddc344e5504739..326c881f76b6ba6414563ccb5bcfda7c06e1f798 100644
+index 0abc1de260515c17a2f088fcb27ba02f029c2389..731806c52e6b8367fe2f2c3cad31555f1e532668 100644
 --- a/src/main/java/net/minecraft/server/World.java
 +++ b/src/main/java/net/minecraft/server/World.java
-@@ -1352,6 +1352,7 @@ public abstract class World implements IBlockAccess {
+@@ -1351,6 +1351,7 @@ public abstract class World implements IBlockAccess {
          if (entity instanceof EntityItem) return arraylist; // PaperSpigot - Optimize item movement
          if (entity instanceof EntityTNTPrimed) return arraylist; // PandaSpigot - Optimize tnt entity movement
          if (entity instanceof EntityFallingBlock) return arraylist; // PandaSpigot - Optimize falling block movement

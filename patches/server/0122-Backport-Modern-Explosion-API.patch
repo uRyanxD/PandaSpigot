@@ -47,10 +47,10 @@ index 6671d4920f4b808d61fd458ef3f26f21a0e96322..e605298073e4911c746d06465d09d6ca
              public boolean apply(Entity entity) {
                  return IEntitySelector.d.apply(entity) && !entity.dead;
 diff --git a/src/main/java/net/minecraft/server/World.java b/src/main/java/net/minecraft/server/World.java
-index fe9b4ea7584587c4a4d198e01fc21838ec59f471..9b86cdd3b83ae8b0c040dc9d250b54684d0b7510 100644
+index bb8fa5ce0bcb47ba4174bbad5c473170a90766d0..08e75298b8a86759adf4504c798797c372934ba8 100644
 --- a/src/main/java/net/minecraft/server/World.java
 +++ b/src/main/java/net/minecraft/server/World.java
-@@ -2042,16 +2042,22 @@ public abstract class World implements IBlockAccess {
+@@ -2041,16 +2041,22 @@ public abstract class World implements IBlockAccess {
      }
  
      public Explosion explode(Entity entity, double d0, double d1, double d2, float f, boolean flag) {
