@@ -1,0 +1,20 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Samsuik <40902469+Samsuik@users.noreply.github.com>
+Date: Mon, 10 Jul 2023 00:23:53 +0100
+Subject: [PATCH] Fix Paper playerBlockingDamageMultiplier config
+
+Ported from Samsuik/Blossom
+
+diff --git a/src/main/java/net/minecraft/server/EntityLiving.java b/src/main/java/net/minecraft/server/EntityLiving.java
+index 32752dfad24bc7883b1ab52e29834f1aa6fa60c6..f48ac8c79c1e0b893cbc5381a39f2f7980952e0f 100644
+--- a/src/main/java/net/minecraft/server/EntityLiving.java
++++ b/src/main/java/net/minecraft/server/EntityLiving.java
+@@ -1064,7 +1064,7 @@ public abstract class EntityLiving extends Entity {
+                 public Double apply(Double f) {
+                     if (human) {
+                         if (!damagesource.ignoresArmor() && ((EntityHuman) EntityLiving.this).isBlocking() && f > 0.0F) {
+-                            return -(f - ((1.0F + f) * 0.5F));
++                            return -(f - ((1.0F + f) * world.paperSpigotConfig.playerBlockingDamageMultiplier)); // PandaSpigot - Fix configurable damage multiplier for blocking
+                         }
+                     }
+                     return -0.0;
