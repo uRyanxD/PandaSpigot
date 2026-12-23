@@ -1,0 +1,19 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: uRyanxD <familiarodrigues123ro@gmail.com>
+Date: Wed, 23 Dec 2026 15:02:04 -0300
+Subject: [PATCH] Cancel item use when a menu is open
+
+
+diff --git a/src/main/java/net/minecraft/server/PlayerConnection.java b/src/main/java/net/minecraft/server/PlayerConnection.java
+index a4c9ee61ca31700b35250cb014f31ffc413cbf8c..1c2b32a1a76c3d7d02285f7d06fb466f09e1ba66 100644
+--- a/src/main/java/net/minecraft/server/PlayerConnection.java
++++ b/src/main/java/net/minecraft/server/PlayerConnection.java
+@@ -760,7 +760,7 @@ public class PlayerConnection implements PacketListenerPlayIn, IUpdatePlayerList
+                 }
+             }
+ 
+-            if (!cancelled) {
++            if (!cancelled && this.player.activeContainer == this.player.defaultContainer) { // PandaSpigot - Cancel item use when a menu is open
+                 this.player.playerInteractManager.useItem(this.player, this.player.world, itemstack);
+             }
+             }
